@@ -44,3 +44,16 @@ pytest -q
 ## 裁切口
 
 见根目录 `CUTS.md` 与 `backend/pending_cuts/`（15 条空桩规则）。
+
+## 班末张力落账（yarncone-05）
+
+同一批号的两路张力必须按侧分别落账，唯一口径：
+
+- **正式班末栏**只由「班末结算 + 同侧实读采样」落账；结算与实读读回走同一库内事务，空读则结算失败、正式行零增。
+- 班末栏必须带实读采样时刻；无时刻的数不算实测；交班簿张力须与张力台当班最后一条同侧实读一致，对不上整格作废。
+- **影子估读条**用于右路探头未恢复时的班长估算：只写 `tension_estimate_strip`（`state=shadow`），正式栏零改；实读到达时同事务原子升正（`state=promoted`），正式班末仍走唯一结算口径。
+- 估读条与正式栏并存，看板/摘要不得把估算印成实测：估算标签恒为「估算（右路探针未恢复）」，实测标签为「实测」并带采样时刻。
+- 只读账号 `viewer01 / viewer01` 可看班次页，不能写班末。
+
+API：`POST /api/tension/shift-end`（写口）、`GET /api/tension/shift-end`（班末栏）、`GET /api/shift-board`（含 `shift_end` / `shift_end_rows`）。
+并发压测脚本：`race_yc_f05_tension_blank.py --url http://127.0.0.1:13611`。

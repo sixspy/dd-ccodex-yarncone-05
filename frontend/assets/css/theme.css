@@ -319,6 +319,28 @@ table.data th {
   font-weight: 500;
 }
 
+.badge-ok {
+  background: var(--teal-100);
+  color: var(--teal-700);
+}
+
+.badge-est {
+  background: #fbf0d8;
+  color: #8a6410;
+}
+
+.badge-blank {
+  background: var(--cream-200);
+  color: var(--muted);
+}
+
+.est-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 960px) {
   .master-detail {
     grid-template-columns: 1fr;

@@ -15,4 +15,6 @@ def db_path() -> Path:
 
 LOGIN_USER = "yarn01"
 LOGIN_PASS = "yarn01"
+READONLY_USER = "viewer01"
+READONLY_PASS = "viewer01"
 SESSION_COOKIE = "yarncone_session"

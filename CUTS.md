@@ -9,6 +9,8 @@
 | bobbin_misalign_blocks_meters | 筒管未对位禁记络筒米数 |
 | archived_lot_blocks_twist_edit | 纱批归档后禁改捻度点 |
 | tension_empty_blocks_shift_estimate | 张力仪空读禁用班末估算顶替 |
+
+已实装硬闸（`tension_empty_blocks_shift_estimate.enforce`）：班末结算要求同侧带采样时刻的实读，空读直接抛错、正式行零增；估算只写影子估读条，不得并入实测摘要。
 | valve_feedback_blocks_dye_timer | 染缸阀反馈断禁开染程计时 |
 | dual_creel_route_contention | 同筒架双路抢挂筒 |
 | sample_yarn_marked_mass_sale | 试样纱被库页标成量产可售 |

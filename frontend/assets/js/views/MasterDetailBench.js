@@ -97,6 +97,21 @@
                 <span class="k">染缸</span><span>{{ detail.lot.vat_code || '—' }}</span>
                 <span class="k">络筒闸门</span>
                 <span>{{ detail.winding_gate.allowed ? '可上络筒' : detail.winding_gate.reason }}</span>
+                <span class="k">张力摘要</span>
+                <span>
+                  <template v-for="side in ['left', 'right']" :key="side">
+                    <span style="margin-right:10px">
+                      {{ side === 'left' ? '左' : '右' }}路：
+                      <template v-if="detail.tension && detail.tension.by_side[side].latest !== null">
+                        {{ detail.tension.by_side[side].latest }} cN（实测）
+                      </template>
+                      <template v-else-if="detail.tension && detail.tension.by_side[side].estimate && detail.tension.by_side[side].estimate.label">
+                        {{ detail.tension.by_side[side].estimate.latest_cn }} cN（{{ detail.tension.by_side[side].estimate.label }}）
+                      </template>
+                      <template v-else>空读</template>
+                    </span>
+                  </template>
+                </span>
               </div>
               <p class="err" v-if="err">{{ err }}</p>
             </div>

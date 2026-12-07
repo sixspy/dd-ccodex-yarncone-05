@@ -76,6 +76,36 @@ CREATE TABLE IF NOT EXISTS outbound_slips (
     signed_at TEXT,
     released INTEGER NOT NULL DEFAULT 0
 );
+
+-- 影子估读条：空读时的班长估算只停在这里，不得进正式班末栏。
+CREATE TABLE IF NOT EXISTS tension_estimate_strip (
+    id INTEGER PRIMARY KEY,
+    lot_id INTEGER NOT NULL,
+    creel_side TEXT NOT NULL,
+    shift_key TEXT NOT NULL,
+    seq INTEGER NOT NULL DEFAULT 1,
+    estimate_cn REAL NOT NULL,
+    state TEXT NOT NULL DEFAULT 'shadow',
+    label TEXT NOT NULL DEFAULT '估算',
+    created_by TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    promoted_reading_id INTEGER,
+    promoted_at TEXT
+);
+
+-- 正式班末张力：只由「班末结算 + 同侧实读」唯一口径落账，须带实读采样时刻。
+CREATE TABLE IF NOT EXISTS shift_end_tension (
+    id INTEGER PRIMARY KEY,
+    lot_id INTEGER NOT NULL,
+    creel_side TEXT NOT NULL,
+    shift_key TEXT NOT NULL,
+    reading_cn REAL NOT NULL,
+    captured_at TEXT NOT NULL,
+    source_reading_id INTEGER NOT NULL,
+    settled_by TEXT NOT NULL,
+    settled_at TEXT NOT NULL,
+    UNIQUE (lot_id, creel_side, shift_key)
+);
 '''
 
 
@@ -83,6 +113,7 @@ def _connect(path: Path | None = None) -> sqlite3.Connection:
     conn = sqlite3.connect(path or db_path(), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys=ON")
+    conn.execute("PRAGMA busy_timeout=8000")
     return conn
 
 

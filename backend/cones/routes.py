@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 
 from backend.auth import require_user
 from backend.cones import service as cone_svc
+from backend.tension import service as tension_svc
 
 router = APIRouter(prefix="/api/cones", tags=["cones"])
 
@@ -50,7 +51,11 @@ def get_cone(lot_id: int, _user=Depends(require_user)):
     if not lot:
         raise HTTPException(status_code=404, detail="纱批不存在")
     gate = cone_svc.preview_winding_gate(lot_id)
-    return {"lot": lot, "winding_gate": gate}
+    return {
+        "lot": lot,
+        "winding_gate": gate,
+        "tension": tension_svc.tension_stats(lot_id),
+    }
 
 
 @router.get("/{lot_id}/timeline")

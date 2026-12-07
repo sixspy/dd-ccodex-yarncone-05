@@ -71,6 +71,15 @@
     shiftBoard() {
       return request("/api/shift-board");
     },
+    postShiftEnd(body) {
+      return request("/api/tension/shift-end", {
+        method: "POST",
+        body: JSON.stringify(body),
+      });
+    },
+    tensionReadings(lotId) {
+      return request("/api/tension/lots/" + lotId);
+    },
     pendingCuts() {
       return request("/api/pending-cuts");
     },
